@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  schedule:
+    - cron: '30 15 * * *'
 
 permissions:
   contents: read
@@ -23,6 +25,8 @@ jobs:
           python -m pip install --upgrade pip pillow
       - name: Render sample Reel
         run: python -m sheru.video_renderer
+      - name: Validate Reel outputs
+        run: python -m sheru.validate_video
       - name: Upload test video
         uses: actions/upload-artifact@v4
         with:
