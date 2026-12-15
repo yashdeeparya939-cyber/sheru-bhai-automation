@@ -2,6 +2,8 @@ name: Sheru Bhai Story Test
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
     # 9:00 PM India time (15:30 UTC)
     - cron: "30 15 * * *"
