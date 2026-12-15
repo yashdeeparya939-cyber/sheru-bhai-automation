@@ -1,18 +1,24 @@
 # Sheru Bhai Automation — Project Status
 
 ## Goal
-Build a free-first daily workflow for short, Hinglish, cinematic Sheru Bhai Instagram Reels.
+Build a free-first daily workflow for short Hinglish Sheru Bhai Instagram Reels.
 
-## Current stage
-- [x] GitHub repository connected with push access.
-- [x] Repository structure checked.
-- [ ] Build the local/test Reel generation pipeline.
-- [ ] Add a scheduled GitHub Actions workflow.
-- [ ] Configure secure hosting and Instagram publishing credentials.
-- [ ] Test an end-to-end run before enabling automatic publishing.
+## Completed
+- [x] GitHub repository connected.
+- [x] Story bank and deterministic story selection.
+- [x] Basic 9:16 Reel rendering with still character artwork and local Hindi TTS.
+- [x] Video output validation.
+- [x] Scheduled GitHub Actions workflow at 9 PM IST.
+- [x] GitHub Actions artifact upload for test videos.
+- [x] Cloudinary uploader integration added; credentials and live upload still need adult-managed setup and verification.
+
+## Next
+- [ ] Adult account holder configures Cloudinary Free account and repository secrets, without adding a payment method or upgrading.
+- [ ] Run workflow and confirm Cloudinary returns a publicly reachable video URL.
+- [ ] Separately verify Meta/Instagram API permissions and end-to-end publishing before considering automation.
 
 ## Publishing safety
-Automatic publishing stays disabled until generation, video validation, public video hosting, and Instagram API access have all been tested. Never commit access tokens, passwords, or other secrets to this repository.
+Instagram publishing remains disabled. A rendered video or public media URL is not proof that Instagram publishing works. Never commit access tokens, passwords, or other secrets.
 
 ## Cost constraint
-Target monthly budget: ₹0. Use free tiers only; stop a run if a service requires payment or a quota is exhausted. This project does not promise unlimited AI video or voice generation on free plans.
+Target monthly budget: ₹0. Use free tiers only. Stop if a service asks for payment, an upgrade, or paid usage. Monitor quotas; this project does not promise unlimited AI video, voice, storage, or delivery.
