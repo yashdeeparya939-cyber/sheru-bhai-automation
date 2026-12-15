@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
-CHARACTER_URL = os.environ.get("SHERU_IMAGE_URL", "")
+CHARACTER_URL = "https://cdn.creativeclaw.co/u/8ae3bef9/images/d343954a-98f5-42d9-ba56-9084c1f0e581.png"
 W, H = 1080, 1920
 
 def run(cmd: list[str]) -> None:
