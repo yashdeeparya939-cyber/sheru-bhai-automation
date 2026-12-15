@@ -20,8 +20,6 @@ jobs:
           sudo apt-get install -y ffmpeg espeak-ng fonts-noto-core
           python -m pip install --upgrade pip pillow
       - name: Render sample Reel
-        env:
-          SHERU_IMAGE_URL: ${{ vars.SHERU_IMAGE_URL }}
         run: python -m sheru.video_renderer
       - name: Upload test video
         uses: actions/upload-artifact@v4
