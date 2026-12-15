@@ -1,0 +1,35 @@
+name: Sheru Bhai Video Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-noto-core
+          python -m pip install --upgrade pip pillow
+      - name: Render sample Reel
+        env:
+          SHERU_IMAGE_URL: ${{ vars.SHERU_IMAGE_URL }}
+        run: python -m sheru.video_renderer
+      - name: Upload test video
+        uses: actions/upload-artifact@v4
+        with:
+          name: sheru-bhai-video-test
+          path: |
+            output/*.mp4
+            output/caption.txt
+            output/poster.png
+          if-no-files-found: error
+          retention-days: 7
