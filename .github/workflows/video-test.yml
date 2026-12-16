@@ -2,6 +2,12 @@ name: Sheru Bhai Video Test
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_to_instagram:
+        description: "Publish this manual run to Instagram (leave false for a safe test)"
+        required: false
+        default: false
+        type: boolean
   push:
     branches: [main]
   schedule:
@@ -40,7 +46,7 @@ jobs:
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
         run: python -m sheru.upload_cloudinary
       - name: Publish Reel to Instagram
-        if: ${{ vars.INSTAGRAM_AUTO_PUBLISH == 'true' }}
+        if: ${{ vars.INSTAGRAM_AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || inputs.publish_to_instagram == true) }}
         env:
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
