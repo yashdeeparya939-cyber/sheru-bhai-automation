@@ -10,7 +10,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-API_VERSION=os.getenv("META_GRAPH_API_VERSION","v25.0")
+API_VERSION=os.getenv("META_GRAPH_API_VERSION","v27.0")
 BASE=f"https://graph.facebook.com/{API_VERSION}"
 
 def call(method,path,params,token):
