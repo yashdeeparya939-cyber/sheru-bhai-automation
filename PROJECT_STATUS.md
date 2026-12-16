@@ -20,7 +20,7 @@
 
 ## Important
 - This GitHub integration cannot create or read repository secrets; the account owner must add them in Settings.
-- Publishing uses the Facebook Login route of Meta Graph API (v25.0) and requires a valid Page access token.
+- Publishing uses the Facebook Login route of Meta Graph API (v27.0) and requires a valid Page access token.
 - Cloudinary credentials previously shared outside GitHub should be rotated before saving replacements.
 - Bunty voice generation is not connected; the renderer can use a supplied input/narration.mp3, otherwise it uses local Hindi TTS.
 - Do not spend paid voice/video credits without explicit approval.
