@@ -1,28 +1,27 @@
 # Sheru Bhai Automation — Project Status
 
 ## Goal
-Build a free-first daily workflow for short Hinglish Sheru Bhai Instagram Reels.
+Build a free-first daily Hinglish Sheru Bhai Reel workflow.
 
-## Completed
-- [x] GitHub repository connected.
-- [x] Story bank and deterministic story selection.
-- [x] Basic 9:16 Reel rendering with still character artwork and local Hindi TTS.
-- [x] Original cinematic BGM generator added using Python's standard library; no third-party track is copied or downloaded.
-- [x] Renderer mixes BGM beneath narration at a lower level and applies an audio limiter.
-- [x] Video output validation.
-- [x] Scheduled GitHub Actions workflow at 9 PM IST.
-- [x] GitHub Actions artifact upload for test videos.
-- [x] Cloudinary uploader integration added; credentials and live upload still need adult-managed setup and verification.
+## Implemented
+- [x] Daily story selection from the local story bank.
+- [x] Four distinct story-beat scenes with generated backgrounds and the Sheru character artwork.
+- [x] Motion in each scene using FFmpeg's slow zoom/pan effect; 9:16, 1080x1920 output.
+- [x] On-screen scene headings and story subtitles.
+- [x] Original locally generated cinematic BGM mixed below narration.
+- [x] Optional Bunty narration input: place a daily recording at `input/narration.mp3`; renderer uses it when present.
+- [x] Free local Hindi eSpeak fallback when no Bunty MP3 is supplied.
+- [x] Validation checks the MP4, audio, four scene assets, dimensions and duration.
+- [x] GitHub Actions schedule targets 9 PM IST and uploads the MP4, caption and scene previews as an artifact.
 
-## Remaining
-- [ ] Run the updated workflow and verify the MP4 contains both narration and original BGM.
-- [ ] Replace the current static poster visual with a genuine multi-scene moving-video renderer.
-- [ ] Adult account holder configures Cloudinary Free account and repository secrets, without adding a payment method or upgrading.
-- [ ] Verify Cloudinary returns a publicly reachable video URL.
-- [ ] Separately verify Meta/Instagram API permissions and end-to-end publishing before considering automation.
+## Not yet automated / verified
+- [ ] Bunty voice generation is not connected to the scheduled workflow. The selected voice ID is not itself an audio file; paid generation requires explicit approval and credits.
+- [ ] Verify latest Actions run and visually inspect the generated MP4 for scene quality, timing and subtitle legibility.
+- [ ] Cloudinary upload needs valid repository secrets; previous run skipped it because secrets were empty.
+- [ ] Instagram publishing remains disabled; Meta permissions and end-to-end publishing are not configured.
 
-## Publishing safety
-Instagram publishing remains disabled. A rendered video or public media URL is not proof that Instagram publishing works. Never commit access tokens, passwords, or other secrets.
-
-## Cost constraint
-Target monthly budget: ₹0. Use free tiers only. Stop if a service asks for payment, an upgrade, or paid usage. Monitor quotas; this project does not promise unlimited AI video, voice, storage, or delivery.
+## Cost and safety
+- Target cost: ₹0; use free local rendering tools.
+- Do not spend voice/video credits or add paid services without explicit approval.
+- Never commit API keys, access tokens or passwords.
+- A successful GitHub artifact is not a public media URL and does not prove Instagram publishing works.
