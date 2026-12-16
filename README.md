@@ -35,7 +35,7 @@ Add a **repository variable** (not a secret):
 - Name: `INSTAGRAM_AUTO_PUBLISH`
 - Value: `true`
 
-Until this variable is set to exactly `true`, the workflow renders and uploads but does not publish to Instagram. Setting it to true enables scheduled publishing at 9 PM IST and publishing on pushes/manual workflow runs too. Set it to `false` or delete it to pause publishing.
+Until this variable is set to exactly `true`, the workflow renders and uploads but does not publish to Instagram. Setting it to true enables publishing on the daily 9 PM IST schedule. Pushes never publish. A manual workflow run publishes only if you explicitly set its `publish_to_instagram` input to true. Set the repository variable to `false` or delete it to pause all publishing.
 
 ## Test safely
 1. Add Cloudinary secrets first and leave `INSTAGRAM_AUTO_PUBLISH` unset.
